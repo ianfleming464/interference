@@ -1,4 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
+import CardDrawer from './cards/CardDrawer'
+import CardsView from './cards/CardsView'
+import { useClassicCards } from './cards/useClassicCards'
 
 type View = {
   id: string
@@ -59,6 +62,8 @@ function subscribeToNavigation(onChange: () => void) {
 export default function App() {
   const view = useSyncExternalStore(subscribeToNavigation, getCurrentView)
   const workspace = useRef<HTMLElement>(null)
+  const drawButton = useRef<HTMLButtonElement>(null)
+  const cards = useClassicCards(drawButton)
 
   useEffect(() => {
     document.title = `${view.label} · Interference`
@@ -91,19 +96,49 @@ export default function App() {
             ))}
           </ul>
         </nav>
+        <button
+          ref={drawButton}
+          type="button"
+          className="action-button global-draw"
+          aria-keyshortcuts="Alt+Shift+C"
+          aria-expanded={cards.drawerOpen}
+          aria-controls={cards.drawerOpen ? 'card-drawer' : undefined}
+          onClick={cards.draw}
+        >Draw a card</button>
       </header>
 
-      <main id="workspace" ref={workspace} tabIndex={-1} className="workspace flex-1" aria-labelledby="view-title">
-        <div className="workspace-heading">
-          <h1 id="view-title" className="workspace-label">{view.label}</h1>
-          <p className="workspace-purpose">{view.purpose}</p>
-        </div>
-        <section className="empty-state" aria-labelledby="empty-title">
-          <h2 id="empty-title">{view.heading}</h2>
-          <p className="description">{view.description}</p>
-          <p className="availability">{view.availability}</p>
-        </section>
-      </main>
+      <div className={`workspace-layout flex-1${cards.drawerOpen ? ' drawer-open' : ''}`}>
+        <main id="workspace" ref={workspace} tabIndex={-1} className="workspace flex-1" aria-labelledby="view-title">
+          <div className="workspace-heading">
+            <h1 id="view-title" className="workspace-label">{view.label}</h1>
+            <p className="workspace-purpose">{view.purpose}</p>
+          </div>
+          {view.id === 'cards' ? (
+            <CardsView
+              currentCard={cards.currentCard}
+              favourites={cards.favouriteCards}
+              message={cards.drawerOpen ? null : cards.favourites.message}
+              onOpen={cards.showCard}
+              onDraw={cards.draw}
+              onRemove={cards.toggleFavourite}
+            />
+          ) : <section className="empty-state" aria-labelledby="empty-title">
+            <h2 id="empty-title">{view.heading}</h2>
+            <p className="description">{view.description}</p>
+            <p className="availability">{view.availability}</p>
+          </section>}
+        </main>
+        {cards.drawerOpen && cards.currentCard && (
+          <CardDrawer
+            card={cards.currentCard}
+            favourite={cards.favourites.ids.includes(cards.currentCard.id)}
+            message={cards.favourites.message}
+            onDraw={cards.draw}
+            onToggleFavourite={() => cards.currentCard && cards.toggleFavourite(cards.currentCard.id)}
+            onClose={cards.close}
+          />
+        )}
+      </div>
 
       <footer className="app-footer">Structure when you need direction. Silence when you’re making music.</footer>
     </div>

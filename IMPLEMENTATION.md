@@ -2,7 +2,7 @@
 
 ## Current state
 
-Authorised work: Checkpoint 1 only. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Classic card engine; do not start automatically.
+Authorised work: Checkpoint 2 only. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
 
 Each checkpoint requires automated checks, updated documentation, a runnable app and a descriptive local commit. The user runs browser checks unless they delegate them. Never mark failed or incomplete work complete.
 
@@ -23,13 +23,13 @@ Manual review: run `npm ci` and `npm run dev`; visit all four views; refresh `#l
 
 ## Checkpoint 2: Classic card engine
 
-**Dependency:** Foundation. **Status:** not started; not authorised this session.
+**Dependency:** Foundation. **Status:** implementation complete; automated checks passed; browser review pending.
 
 Tasks: write at least 60 original Perspective/Limitation/Technique prompts; implement drawing without immediate repeats, global drawer, favourites and an input-safe keyboard shortcut; persist favourites through a small storage interface.
 
 Acceptance: useful local card experience without provider credentials or external network access while the app runs locally. Drawing/dismissing/favouriting preserves the active workspace. Tests cover deck validity, selection, favourites and keyboard behaviour.
 
-Manual review: draw repeatedly in each view; favourite then refresh; use the shortcut in and outside text inputs; disconnect external network access while the local app remains available and draw cards.
+Manual review: draw repeatedly in each view; favourite then refresh; reopen/remove favourites in Cards; use Alt+Shift+C outside editable fields and Escape to dismiss; check focus return and narrow-window stacking; disconnect external network access while the local server remains available and draw cards. README contains the full checklist.
 
 ## Checkpoint 3: Studio configuration
 
@@ -86,10 +86,10 @@ Manual review: perform all MVP acceptance scenarios in SPEC, with keyboard and n
 - React/TypeScript/Vite/Tailwind, with native hash navigation; no router or global state dependency for the shell.
 - Readable TypeScript: named object shapes, normal functions and inference; strict compiler checks remain enabled.
 - Local fonts and assets; charcoal/sage/cream tokens. No remote font requests.
-- Later browser persistence sits behind a small interface. Later AI integration lives on the server with runtime schemas and one provider first.
+- Favourite card IDs persist behind a small validated, versioned LocalStorage module; current draws remain transient. Later AI integration lives on the server with runtime schemas and one provider first.
 - Do not choose a desktop runtime or assume how its backend/keys will be distributed during the MVP.
 
-## Validation results and outstanding issues
+## Checkpoint 1 validation results
 
 Agent-run checks on 2026-12-18, using Node 26.15.1 and npm 11.21.3:
 
@@ -104,4 +104,22 @@ The installed DOM-test tools determine the documented Node 26+ project minimum. 
 
 Browser appearance, real-browser interaction, narrow-window usability and live provider behaviour are unverified. No dev server or browser automation was launched. No credentials are needed for Checkpoint 1. User review follows the checklist above; live provider work starts at Checkpoint 4.
 
-Next checkpoint: Classic card engine, requiring separate authorisation. Task notes remain active until explicit closure.
+## Checkpoint 2 implementation and validation
+
+Implemented on 2026-12-18:
+
+- Bundled 60 newly authored prompts: 20 each in Perspective, Limitation and Technique. Categories remain internal; permanent IDs support saved favourites.
+- Uniform draw selection excludes the current card. A non-modal cream drawer is available from every view and preserves the workspace node and hash. Close/Escape restores focus to the opener or global fallback.
+- Cards view shares the current card and lists favourites with open/remove actions. Draws reset on reload; favourite IDs persist in a version-1 namespaced record. Invalid records/IDs and inaccessible/full storage have explicit recovery and user-facing status; failed writes retain in-memory favourites. Reads do not overwrite malformed/unsupported data.
+- Alt+Shift+C draws in-app, excluding editable targets, composition, repeats, handled events and Ctrl/Meta modifiers. No new dependencies, remote assets, provider requests or cross-tab synchronisation.
+
+Agent-run checks (Node 26.15.1, npm 11.21.3):
+
+- `npm test` — passed: 5 files, 46 tests. Includes existing navigation coverage, deck integrity/equal selection intervals/no repeats, invalid/unsupported/unavailable/quota storage paths, persistence and removal, drawer focus/dismissal, shared state and workspace preservation, shortcut exclusions and StrictMode listener cleanup.
+- `npm run lint` — passed with zero warnings.
+- `npm run typecheck` — passed.
+- `npm run build` — passed, including type checking; 23 modules transformed and the production bundle emitted in `dist/`.
+
+Initial lint/type failures were resolved before these results: separated the fallback button ref from returned state, and removed unsupported role-query options in tests. No browser, dev-server, visual or live-provider check was performed. Real shortcut behaviour, focus appearance, layout and external-network independence remain user checks. No actual experiment exists yet; its preservation will be verified when experiment functionality arrives.
+
+Next checkpoint: Studio configuration, requiring separate authorisation. Task notes remain active until explicit closure.
