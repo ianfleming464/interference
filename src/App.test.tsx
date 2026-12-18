@@ -3,72 +3,66 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 
-describe('workspace navigation', () => {
-  it('opens Studio by default and exposes four native navigation links', () => {
+describe('workspace selection', () => {
+  it('opens Studio by default and offers four workspaces without navigation chrome', () => {
     render(<App />)
-
     expect(screen.getByRole('main')).toHaveAccessibleName('Studio')
-    for (const name of ['Studio', 'Cards', 'Library', 'Studio Setup']) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', expect.stringMatching(/^#/))
-    }
-    expect(screen.getByRole('link', { name: 'Studio' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { name: 'No active experiment' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Classic card' })).not.toBeInTheDocument()
+    const selector = screen.getByRole('combobox', { name: 'Workspace' })
+    expect(selector).toHaveValue('studio')
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Studio', 'Cards', 'Library', 'Studio Setup'])
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
   })
 
   it.each([
-    ['#studio', 'Studio'],
-    ['#cards', 'Cards'],
-    ['#library', 'Library'],
-    ['#studio-setup', 'Studio Setup'],
-    ['#unknown', 'Studio'],
-  ])('opens %s directly with the correct current view', (hash, label) => {
+    ['#studio', 'studio', 'Studio'],
+    ['#cards', 'cards', 'Cards'],
+    ['#library', 'library', 'Library'],
+    ['#studio-setup', 'studio-setup', 'Studio Setup'],
+    ['#unknown', 'studio', 'Studio'],
+  ])('opens %s directly and selects the correct workspace', (hash, id, label) => {
     window.history.replaceState(null, '', hash)
     render(<App />)
-
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(label)
-    expect(screen.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue(id)
     expect(document.title).toBe(`${label} · Interference`)
   })
 
-  it('navigates through every view and updates the current-page marker', async () => {
+  it('changes the URL and accessible workspace name through the selector', async () => {
     const user = userEvent.setup()
     render(<App />)
-
-    for (const name of ['Cards', 'Library', 'Studio Setup', 'Studio']) {
-      await user.click(screen.getByRole('link', { name }))
-      await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName(name))
-      const currentLinks = screen.getAllByRole('link').filter((link) => link.hasAttribute('aria-current'))
-      expect(currentLinks).toHaveLength(1)
-      expect(currentLinks[0]).toHaveAccessibleName(name)
+    for (const [id, label] of [['cards', 'Cards'], ['library', 'Library'], ['studio-setup', 'Studio Setup'], ['studio', 'Studio']]) {
+      await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), id)
+      await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName(label))
+      expect(window.location.hash).toBe(`#${id}`)
     }
   })
 
-  it('restores views through native back and forward history', async () => {
+  it('restores selected workspaces through native Back and Forward history', async () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '#studio')
     render(<App />)
-
-    await user.click(screen.getByRole('link', { name: 'Cards' }))
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), 'cards')
     await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Cards'))
-    await user.click(screen.getByRole('link', { name: 'Library' }))
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), 'library')
     await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Library'))
-
     act(() => window.history.back())
-    await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Cards'))
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('cards'))
     act(() => window.history.forward())
-    await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Library'))
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('library'))
   })
 
-  it('lets the keyboard skip to the workspace without changing the view or URL', async () => {
+  it('lets the keyboard skip to the workspace without changing the route', async () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '#library')
     render(<App />)
-
     await user.tab()
     expect(screen.getByRole('link', { name: 'Skip to workspace' })).toHaveFocus()
     await user.keyboard('{Enter}')
-
     expect(screen.getByRole('main')).toHaveFocus()
-    expect(screen.getByRole('main')).toHaveAccessibleName('Library')
     expect(window.location.hash).toBe('#library')
   })
 })

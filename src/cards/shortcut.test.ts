@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDrawShortcut } from './shortcut'
+import { getCardToolShortcut, isDrawShortcut } from './shortcut'
 
 function shortcutOn(target: HTMLElement, options: KeyboardEventInit = {}) {
   let matches = false
@@ -41,5 +41,41 @@ describe('draw shortcut', () => {
     const target = document.createElement('div')
     target.addEventListener('keydown', (event) => event.preventDefault())
     expect(shortcutOn(target)).toBe(false)
+  })
+})
+
+describe('focused card shortcuts', () => {
+  function actionOn(target: HTMLElement, tool: HTMLElement, options: KeyboardEventInit) {
+    let action: 'draw' | 'pin' | null = null
+    target.addEventListener('keydown', (event) => { action = getCardToolShortcut(event, tool) }, { once: true })
+    target.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...options }))
+    return action
+  }
+
+  it('recognises Space and P only on the card tool itself', () => {
+    const tool = document.createElement('section')
+    expect(actionOn(tool, tool, { code: 'Space' })).toBe('draw')
+    expect(actionOn(tool, tool, { code: 'KeyP' })).toBe('pin')
+    expect(actionOn(document.body, tool, { code: 'Space' })).toBeNull()
+    const button = document.createElement('button')
+    tool.append(button)
+    expect(actionOn(button, tool, { code: 'Space' })).toBeNull()
+  })
+
+  it.each([
+    { repeat: true }, { isComposing: true }, { ctrlKey: true }, { metaKey: true },
+    { altKey: true }, { shiftKey: true }, { code: 'KeyF' },
+  ])('ignores unsafe or unrelated card events: %j', (options) => {
+    const tool = document.createElement('section')
+    expect(actionOn(tool, tool, { code: 'KeyP', ...options })).toBeNull()
+  })
+
+  it('respects handled events and an editable tool', () => {
+    const tool = document.createElement('section')
+    tool.setAttribute('contenteditable', 'true')
+    expect(actionOn(tool, tool, { code: 'Space' })).toBeNull()
+    tool.removeAttribute('contenteditable')
+    tool.addEventListener('keydown', (event) => event.preventDefault())
+    expect(actionOn(tool, tool, { code: 'Space' })).toBeNull()
   })
 })

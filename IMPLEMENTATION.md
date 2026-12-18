@@ -2,7 +2,7 @@
 
 ## Current state
 
-Authorised work: Checkpoint 2 only. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
+Authorised work: selected hybrid revision of the completed Checkpoint 2 experience. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
 
 Each checkpoint requires automated checks, updated documentation, a runnable app and a descriptive local commit. The user runs browser checks unless they delegate them. Never mark failed or incomplete work complete.
 
@@ -29,7 +29,7 @@ Tasks: write at least 60 original Perspective/Limitation/Technique prompts; impl
 
 Acceptance: useful local card experience without provider credentials or external network access while the app runs locally. Drawing/dismissing/favouriting preserves the active workspace. Tests cover deck validity, selection, favourites and keyboard behaviour.
 
-Manual review: draw repeatedly in each view; favourite then refresh; reopen/remove favourites in Cards; use Alt+Shift+C outside editable fields and Escape to dismiss; check focus return and narrow-window stacking; disconnect external network access while the local server remains available and draw cards. README contains the full checklist.
+Manual review (updated for the approved tactile revision): use the workspace selector; draw/pin in each workspace; open/select/remove pins; refresh; test focused Space/P, global Alt+Shift+C and Escape; check narrow windows, zoom, focus and reduced motion. Disconnect external network access while the local server remains available. README contains the full checklist.
 
 ## Checkpoint 3: Studio configuration
 
@@ -85,7 +85,7 @@ Manual review: perform all MVP acceptance scenarios in SPEC, with keyboard and n
 
 - React/TypeScript/Vite/Tailwind, with native hash navigation; no router or global state dependency for the shell.
 - Readable TypeScript: named object shapes, normal functions and inference; strict compiler checks remain enabled.
-- Local fonts and assets; charcoal/sage/cream tokens. No remote font requests.
+- Local fonts/assets and canonical hybrid rules from AGENTS: dark Studio content, tactile paper only for cards. No remote font requests.
 - Favourite card IDs persist behind a small validated, versioned LocalStorage module; current draws remain transient. Later AI integration lives on the server with runtime schemas and one provider first.
 - Do not choose a desktop runtime or assume how its backend/keys will be distributed during the MVP.
 
@@ -123,3 +123,51 @@ Agent-run checks (Node 26.15.1, npm 11.21.3):
 Initial lint/type failures were resolved before these results: separated the fallback button ref from returned state, and removed unsupported role-query options in tests. No browser, dev-server, visual or live-provider check was performed. Real shortcut behaviour, focus appearance, layout and external-network independence remain user checks. No actual experiment exists yet; its preservation will be verified when experiment functionality arrives.
 
 Next checkpoint: Studio configuration, requiring separate authorisation. Task notes remain active until explicit closure.
+
+
+## Earlier tactile design revision (superseded by hybrid)
+
+The user approved this revision separately from the sequential feature checkpoints. It applies the new AGENTS design source of truth; Checkpoint 3 remains unstarted and unauthorised. Earlier result sections describe their original checkpoint implementations.
+
+Changes:
+
+- Removed the branded header, navbar, footer and promotional empty states. One shared paper card remains visible across all four workspaces, accessed by a native selector without losing hash/deep-link/history support.
+- Exact matte desk/paper/ink/edge/orange tokens, local type, subtle inline SVG grain, 4px card corners and a responsive 5:3.5 paper ratio. Orange marks the real card index and Draw trigger. No remote assets or new packages.
+- Draw excludes the current card. Pin/Unpin uses the unchanged favourite IDs/record; existing favourites remain available in the pinned tray. Selecting a pin focuses the card; Escape/Close returns focus to the tray trigger. Removing a pin focuses the tray heading.
+- Space/P are scoped to the focused card surface; Alt+Shift+C remains input-safe and global. Buttons/selectors keep native key behaviour. The first card is shown deterministically at startup; only explicit draws trigger the 160ms deal movement. Reduced motion disables movement.
+- User-facing favourites are now labelled pins, intentionally. Code identifiers and the storage format remain unchanged. Current card/tray state remain transient; no session, Studio Note or AI features added.
+
+Agent-run validation (Node 26.15.1, npm 11.21.3):
+
+- `npm test` — passed: 5 files, 59 tests. Covers selector/deep links/history, stable card/workspace nodes, real indices, inherited favourites, tray focus/dismissal, persistence/failure recovery, scoped Space/P, native controls, global shortcut exclusions and StrictMode cleanup; retains deck and storage coverage.
+- `npm run lint` — passed with zero warnings.
+- `npm run typecheck` — passed.
+- `npm run build` — passed, including type checking and production bundling.
+- Foreground/background token calculations: ink/paper 16.34:1, paper/desk 16.05:1, paper-edge/desk 12.13:1. Orange is reserved for non-text markers (4.37:1 against desk, 3.67:1 against paper). These are colour calculations, not a browser accessibility audit.
+
+Unperformed: browser/visual review, narrow-window and zoom behaviour, actual grain/type/motion appearance, OS shortcut handling and external-network verification. No dev server or browser automation launched. Use the current README checklist.
+
+No commit or push made for this separate design revision; leave the reviewed changes for the user. Suggested commit summary: `Apply tactile studio card design`.
+
+
+## Selected hybrid revision — 2026-12-19
+
+The user selected and requested implementation of the hybrid recommendation after the full-product review. Studio Companion is primary; tactile cards are complementary. This revises the existing shell/card experience and does not authorise Checkpoint 3.
+
+- Dark Studio/Library/Setup workspaces now have distinct, truthful empty states. Their future functionality is not simulated. Compact workspace access retains hash/deep links/Back/Forward.
+- Paper cards appear in Cards or a temporary native dialog drawer. Shared controls and pin tray reuse the unchanged original deck, selection and versioned favourites record. Current card/pins survive workspace changes; navigation dismisses transient drawers.
+- Native showModal/close provide browser modality; initial drawer focus goes to the card. Close/Escape returns focus to Draw, with a stable workspace fallback on navigation. Nested Escape closes pins before the outer drawer. There is only one rendered card surface.
+- Existing focused Space/P and global input-safe Alt+Shift+C remain. Paper texture/aspect ratio/motion remain scoped to cards, with reduced-motion support. Body/form typography and dark surfaces are separate from small card metadata.
+- AGENTS and SPEC now state the selected hybrid direction. README documents controls, persistence and manual checks. No new packages, provider calls, session features or storage migration.
+
+Agent-run checks (Node 26.15.1, npm 11.21.3):
+
+- `npm test` — passed: 5 files, 61 tests. Includes primary Studio/no-card hierarchy, dedicated Cards, drawer opening from three workspaces without remounting/replacing their content, native cancel handling, nested Escape/focus, navigation dismissal, persisted/error-recovered pins and keyboard/StrictMode regression coverage.
+- `npm run lint` — passed with zero warnings after capturing a stable fallback ref for dialog cleanup.
+- `npm run typecheck` — passed separately; also passed within build.
+- `npm run build` — passed; 25 modules transformed, production output emitted in `dist/`.
+- `git diff --check` — passed before commit review.
+
+jsdom lacks showModal/close, so the test setup supplies an explicit open/close-only shim. No automated browser focus-trap/inertness/layout claim is made. Agent did not start a dev server or browser. Real modality, focus/scroll restoration, narrow windows/zoom, texture/motion, OS shortcuts and offline behaviour remain manual checks. User expressed positive design feedback without reporting a full manual checklist result.
+
+User subsequently authorised a summary, description, local commit and normal push after verification. The working notes record the resulting publication status. No amendment, force push or archival. Next checkpoint remains Studio configuration, requiring separate authorisation.

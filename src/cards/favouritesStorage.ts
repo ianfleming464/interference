@@ -7,7 +7,7 @@ export type FavouriteState = {
   message: string | null
 }
 
-const unavailableMessage = 'Browser storage is unavailable. Favourites will last only until you reload.'
+const unavailableMessage = 'Browser storage is unavailable. Pinned cards will last only until you reload.'
 
 function validIds(values: unknown[]): string[] {
   return classicDeck
@@ -28,17 +28,17 @@ export function loadFavourites(): FavouriteState {
   try {
     data = JSON.parse(raw)
   } catch {
-    return { ids: [], message: 'Saved favourites could not be read. You can start a new collection.' }
+    return { ids: [], message: 'Pinned cards could not be read. You can start a new collection.' }
   }
 
   if (typeof data !== 'object' || data === null || !('version' in data) || data.version !== 1
     || !('ids' in data) || !Array.isArray(data.ids)) {
-    return { ids: [], message: 'Saved favourites use an unsupported format. You can start a new collection.' }
+    return { ids: [], message: 'Pinned cards use an unsupported format. You can start a new collection.' }
   }
 
   const ids = validIds(data.ids)
   const changed = ids.length !== data.ids.length
-  return { ids, message: changed ? 'Some saved favourites were invalid or no longer available and have been skipped.' : null }
+  return { ids, message: changed ? 'Some pinned cards were invalid or no longer available and have been skipped.' : null }
 }
 
 export function saveFavourites(ids: string[]): string | null {

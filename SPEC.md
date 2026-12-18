@@ -140,18 +140,19 @@ This is the foundation for future personal creative memory, not a requirement fo
 
 ## 7. Design direction
 
-Make the interface feel like an understated piece of modern studio equipment rather than a corporate dashboard.
+The selected direction is a hybrid of understated studio equipment and tactile paper cards. Studio Companion is the primary product. AGENTS.md holds the canonical visual rules; the earlier application-wide paper-card treatment is superseded.
 
-- Dark charcoal background, muted sage green and warm cream accents.
-- Restrained typography, tactile controls and generous spacing.
-- Distinct cream-coloured cards.
-- Desktop-first, but usable in a narrow split-screen window alongside Logic.
-- Accessible interaction, keyboard navigation and readable contrast.
-- Clear loading and error feedback without unnecessary visual noise.
+- Use a dark canvas (`#161615`) and studio surface (`#202321`), warm primary text (`#F4F1EA`) and readable secondary text (`#D8D3C8`) for session configuration, structured experiments, technical detail, inventory and library.
+- Reserve paper (`#F4F1EA`), ink (`#141413`), subtle bundled grain, `#D8D3C8` edges and 4px corners for Creative Constraint Cards. Their landscape `5 / 3.5` proportions may grow for content, narrow windows and zoom; these proportions never constrain experiments/forms.
+- Keep four accessible workspaces: Studio, Cards, Library and Studio Setup. Studio is the default/resumable workspace. Use compact utility/workspace controls without a permanent sidebar, dashboard grid, promotional hero or decorative footer.
+- Prioritise one working column alongside Logic. Future session controls can collapse into an editable summary; instructions have readable body text and natural scrolling, with technical details near the relevant steps.
+- Cards have a dedicated view and an on-demand drawer, independent of the current experiment. Drawing/dismissing must preserve the workspace and its state. Keep pins/favourite cards distinct from saved experiments.
+- Use readable local sans-serif body/form text, restrained local serif card prompts and small monospace metadata. Keep pointer targets, focus indication and text enlargement usable; 11px metadata is not the universal text scale.
+- International orange (`#D94E28`) marks primary triggers or card indices. No small orange text, remote assets, gradients, glows, fake audio displays or ornamental controls.
+- Mechanical card-deal movement occurs only on deliberate draws and respects reduced motion. Scope unmodified card shortcuts to the focused card surface, preserving typing and native keyboard behaviour.
+- Specialised creative modes reuse Studio's structure. Future feature controls appear only when functional; no simulated AI content fills the shell.
 
-Use four simple views: Studio, Cards, Library and Studio Setup. Keep the card drawer globally accessible. Do not introduce unnecessary navigation or decorative statistics.
-
-No notifications, streaks, productivity scores, social feeds or unsolicited AI commentary.
+No notifications, streaks, productivity scores, social feeds or unsolicited AI commentary. Visual references to Studio Note or other controls do not authorise implementing them before their checkpoint.
 
 ## 8. MVP acceptance criteria
 

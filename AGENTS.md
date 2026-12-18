@@ -24,9 +24,33 @@ No audio processing or analysis, music/MIDI generation, DAW automation, accounts
 - Desktop packaging is future work. Preserve frontend portability without assuming a desktop backend or credential distribution model.
 - Use UK English in docs. Preserve existing identifiers and user-facing spelling.
 
-## Design and accessibility
+## Design and accessibility — hybrid studio tool
 
-Use the charcoal, sage and cream tokens in the stylesheet, local fonts and restrained studio-equipment styling. Keep Studio, Cards, Library and Studio Setup as the four views. Add the global card drawer at Checkpoint 2 without disturbing experiment state. Support keyboard use, visible focus, readable contrast and narrow windows. Do not introduce remote asset dependencies.
+Studio Companion is the primary product. Use a dark, understated studio workspace for configuration, readable experiments, technical instructions and the personal library. Reserve tactile paper for Creative Constraint Cards, in their dedicated view and an on-demand drawer. The selected hybrid direction supersedes the earlier application-wide index-card treatment.
+
+### Structure and hierarchy
+
+- Keep Studio, Cards, Library and Studio Setup as four accessible workspaces. Studio is the default/resumable workspace; one active experiment should dominate it when that functionality arrives.
+- Use a compact utility strip/workspace switcher for orientation. No permanent SaaS sidebar, dashboard grid, promotional hero or decorative footer.
+- Prefer one working column in a compact window alongside Logic. Session controls may collapse to an editable summary; technical instructions scroll naturally and have content-driven height. Do not apply a card aspect ratio to forms, experiments or library rows.
+- Cards are independent of experiment/session state. Drawing opens a temporary drawer outside the dedicated Cards view; dismissal returns to the same workspace, position and focus. Do not reserve a permanent paper-card column beside the experiment.
+- Future specialised modes reuse Studio's structure, with only relevant configuration/output blocks. Do not build future features to fill the shell or expose inactive controls/simulated AI output.
+
+### Materials and typography
+
+- Canvas: `#161615`; studio surface: `#202321`; primary text: `#F4F1EA`; muted text/dividers: `#D8D3C8` with accessible contrast. Use aligned controls and clear spacing rather than fake hardware.
+- Constraint cards only: paper `#F4F1EA`, ink `#141413`, `1px solid #D8D3C8` edge, `4px` corners, subtle locally bundled grain. Aim for landscape `5 / 3.5`, allowing growth for narrow windows, zoom and long prompts.
+- Single hardware accent: `#D94E28`, reserved for the primary trigger or card index marker. It is not a general small-text colour.
+- Use readable local sans serif for studio/body/form content (Helvetica Neue, Helvetica, Arial) and a restrained local editorial serif for card prompts (Newsreader, Instrument Serif, Iowan Old Style, Georgia). Do not download fonts or add remote assets without authorisation.
+- Reserve uppercase monospace at approximately `11px`/`0.08em` tracking for short metadata and hardware labels. Body text and form labels should be comfortably readable; small metadata is not the universal type scale. Keep practical pointer targets and visible keyboard focus.
+- Card-deal movement is brief, mechanical and triggered only by a draw. Respect reduced motion. No ambient/looping animation, gradients, glows, glassmorphism or decorative shadow blobs.
+
+### Behaviour and scope
+
+- Pinning is existing favourite-card behaviour, separate from saving an experiment. Preserve stable card IDs/storage compatibility. Keep pinned cards in a discreet dismissible tray.
+- Scope unmodified card shortcuts to the focused card surface; preserve typing/native controls. Support narrow windows, text enlargement and readable contrast.
+- No emojis, fake meters/waveforms, ornamental knobs or marketing copy. The physical references do not permit copying published Oblique Strategies cards.
+- Visual references to Studio Note or other controls do not authorise unimplemented features. Audio analysis and DAW control remain outside scope.
 
 ## Verification and checkpoint completion
 

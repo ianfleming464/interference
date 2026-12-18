@@ -1,156 +1,149 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #202523;
-  --color-surface: #2c332f;
-  --color-sage: #b6c7ab;
-  --color-cream: #eee8d8;
-  --color-muted: #b7bfb6;
-  --color-ink: #252a26;
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --color-desk: #161615;
+  --color-studio: #202321;
+  --color-paper: #f4f1ea;
+  --color-ink: #141413;
+  --color-paper-edge: #d8d3c8;
+  --color-hardware: #d94e28;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Newsreader", "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 @layer base {
   html { color-scheme: dark; }
   body {
     margin: 0;
-    min-width: 280px;
-    background: var(--color-charcoal);
-    color: var(--color-cream);
+    background: var(--color-desk);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  a { text-underline-offset: 0.25em; }
-  button { font: inherit; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-sage); outline-offset: 5px; }
-  ::selection { background: var(--color-sage); color: var(--color-ink); }
+  button, select { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
 }
 
 @layer components {
-  .app-shell { padding-inline: clamp(1.25rem, 5vw, 4rem); }
-  .app-header {
+  .application { max-width: 54rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2.5rem); }
+  .workspace-utilities { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-studio); }
+  .workspace { min-width: 0; padding-block: 2rem; }
+  .workspace-heading { margin-bottom: 2rem; }
+  .workspace-purpose { font-family: var(--font-mono); color: var(--color-paper-edge); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .workspace h1 { margin-top: 0.5rem; font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
+  .studio-surface { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--color-paper-edge); border-radius: 4px; background: var(--color-studio); }
+  .studio-surface h2 { font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+  .studio-surface p { max-width: 50ch; margin-top: 0.75rem; color: var(--color-paper-edge); font-size: 1rem; line-height: 1.7; }
+  .studio-surface a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; color: var(--color-paper); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.3em; }
+  .card-experience { max-width: 44rem; margin-inline: auto; }
+  .card-experience > .card-controls { margin-top: 1rem; }
+  .card-dialog { position: fixed; inset: auto 1rem 1rem auto; width: min(36rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: 0; padding: 1.25rem; overflow-y: auto; border: 1px solid var(--color-paper-edge); border-radius: 4px; background: var(--color-studio); color: var(--color-paper); }
+  .card-dialog::backdrop { background: #161615cc; }
+  .card-dialog-heading { margin-bottom: 1rem; }
+  .card-dialog-heading h2 { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+  .card-dialog .paper-card { padding: 1.5rem; }
+  .card-dialog .card-prompt { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .card-tool { border-radius: 4px; color: var(--color-paper); }
+  .paper-card {
+    position: relative;
+    isolation: isolate;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 1.75rem;
-    padding-block: 2rem;
-    border-bottom: 1px solid var(--color-surface);
-  }
-  .brand { font-size: 1.125rem; font-weight: 600; letter-spacing: 0.025em; }
-  .brand-caption {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-  .navigation a {
-    display: block;
-    min-height: 44px;
-    padding: 0.75rem 0.9rem;
-    border-bottom: 2px solid transparent;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    text-decoration: none;
-  }
-  .navigation a:hover { background: var(--color-surface); color: var(--color-cream); }
-  .navigation a[aria-current="page"] { border-color: var(--color-sage); color: var(--color-sage); }
-  .workspace { padding-block: clamp(2.5rem, 7vw, 5rem); }
-  .workspace-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-  .workspace-label {
-    margin: 0;
-    padding: 0.5rem 1rem;
-    background: var(--color-cream);
+    gap: 2.5rem;
+    aspect-ratio: 5 / 3.5;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--color-paper-edge);
+    border-radius: 4px;
+    background: var(--color-paper);
     color: var(--color-ink);
-    border-radius: 2px;
+    box-shadow: 0 2px 3px #14141322;
+  }
+  .paper-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23grain%29%22%20opacity%3D%220.4%22/%3E%3C/svg%3E");
+  }
+  .card-index, .hardware-button, .workspace-switch select, .drawer-heading h2 {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .workspace-purpose { color: var(--color-muted); font-size: 0.875rem; }
-  .empty-state { max-width: 40rem; padding-block: clamp(3.5rem, 9vw, 7rem) 2rem; }
-  .empty-state h2 {
-    max-width: 16ch;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-display);
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: 11px;
     font-weight: 400;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
-  .description { max-width: 49ch; color: var(--color-muted); font-size: 1rem; line-height: 1.8; }
-  .availability {
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-surface);
-    color: var(--color-muted);
-    font-size: 0.8125rem;
     line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .app-footer {
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--color-surface);
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
-  .skip-link {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    z-index: 10;
-    padding: 0.75rem 1rem;
-    transform: translateY(-200%);
-    background: var(--color-cream);
-    color: var(--color-ink);
-  }
-  .skip-link:focus { transform: translateY(0); }
-  .workspace-layout { display: grid; align-items: start; gap: 0 2.5rem; }
-  .workspace { min-width: 0; }
-  .action-button, .quiet-button {
-    min-height: 44px;
-    padding: 0.65rem 0.9rem;
-    border: 1px solid var(--color-sage);
-    border-radius: 2px;
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-  .action-button { background: var(--color-sage); color: var(--color-ink); }
-  .quiet-button { background: transparent; color: var(--color-cream); border-color: var(--color-muted); }
-  .action-button:hover { background: var(--color-cream); }
-  .quiet-button:hover { background: var(--color-surface); }
-  .global-draw { margin-left: auto; }
-  .card-drawer { min-width: 0; margin-block: 2.5rem; padding: 1.25rem; background: var(--color-surface); border-radius: 3px; }
-  .drawer-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-  .drawer-heading h2 { font-size: 0.875rem; font-weight: 500; }
-  .constraint-card {
-    margin-block: 1.5rem;
-    padding: clamp(1.5rem, 3vw, 2rem);
-    background: var(--color-cream);
-    color: var(--color-ink);
-    border-radius: 2px;
+  .card-index { display: flex; align-items: center; gap: 0.65rem; }
+  .card-index::before { content: ""; width: 5px; height: 5px; background: var(--color-hardware); }
+  .card-prompt {
+    margin: auto 0;
+    padding-block: 0.5rem;
     font-family: var(--font-display);
-    font-size: 1.75rem;
-    line-height: 1.4;
+    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
-  .card-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .card-hint, .storage-message { margin-top: 1.25rem; color: var(--color-muted); font-size: 0.8125rem; line-height: 1.7; }
-  .storage-message { padding-left: 0.75rem; border-left: 2px solid var(--color-sage); }
-  .cards-view { padding-top: 2.5rem; }
-  .cards-view > .card-actions { margin-top: 1.5rem; }
-  .favourites { margin-top: 3rem; }
-  .favourites h2 { margin-bottom: 1.25rem; font-size: 1.125rem; }
-  .favourites-list { display: grid; gap: 1rem; }
-  .favourites-list li { padding: 1.25rem; border: 1px solid var(--color-muted); border-radius: 2px; }
-  .favourites-list p { margin-bottom: 1rem; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.5; }
-  @media (min-width: 900px) {
-    .drawer-open { grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem); }
+  .card-controls { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .hardware-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.65rem 0.25rem;
+    background: transparent;
+    border: 0;
+    color: var(--color-paper);
+    text-align: left;
   }
-  @media (max-width: 899px) {
-    .card-drawer { grid-row: 1; margin-bottom: 0; }
+  .hardware-button kbd { font: inherit; }
+  .hardware-button:hover, .pinned-prompt:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+  .hardware-button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.35em; }
+  .primary-trigger::before { content: ""; width: 5px; height: 5px; background: var(--color-hardware); }
+  .workspace-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .workspace-switch > span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-paper-edge); }
+  .workspace-switch select {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0.65rem 1.5rem 0.65rem 0.25rem;
+    background: var(--color-desk);
+    color: var(--color-paper);
+    border: 0;
+    cursor: pointer;
+  }
+  .availability, .storage-message { margin-top: 1rem; font-size: 0.8125rem; line-height: 1.6; color: var(--color-paper-edge); }
+  .storage-message { padding-left: 0.75rem; border-left: 1px solid var(--color-paper-edge); }
+  .pinned-drawer { margin-top: 1.5rem; border-top: 1px solid var(--color-paper-edge); padding-top: 1rem; }
+  .drawer-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+  .drawer-empty { margin-block: 1rem; color: var(--color-paper-edge); font-size: 0.875rem; }
+  .pinned-list { display: grid; margin-top: 0.75rem; }
+  .pinned-list li { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 0.75rem; }
+  .pinned-prompt { min-height: 44px; padding-block: 0.25rem; border: 0; background: transparent; color: var(--color-paper); font-family: var(--font-display); font-size: 1.125rem; line-height: 1.5; text-align: left; }
+  .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 10; padding: 0.75rem 1rem; transform: translateY(-200%); background: var(--color-paper); color: var(--color-ink); }
+  .skip-link:focus { transform: translateY(0); }
+  .card-dealt { animation: deal-card 160ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes deal-card {
+    from { transform: translateY(-8px) rotate(-0.4deg); }
+    to { transform: translateY(0) rotate(0); }
+  }
+  @media (max-width: 480px) {
+    .paper-card { aspect-ratio: auto; min-height: 20rem; }
+    .pinned-list li { flex-wrap: wrap; gap: 0.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-dealt { animation: none; }
   }
 }

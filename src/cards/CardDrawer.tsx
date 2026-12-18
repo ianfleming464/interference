@@ -2,15 +2,13 @@ import { useEffect, useRef } from 'react'
 import type { ClassicCard } from './deck'
 
 type CardDrawerProps = {
-  card: ClassicCard
-  favourite: boolean
-  message: string | null
-  onDraw: () => void
-  onToggleFavourite: () => void
+  favourites: ClassicCard[]
+  onOpen: (card: ClassicCard) => void
+  onRemove: (id: string) => void
   onClose: () => void
 }
 
-export default function CardDrawer({ card, favourite, message, onDraw, onToggleFavourite, onClose }: CardDrawerProps) {
+export default function CardDrawer({ favourites, onOpen, onRemove, onClose }: CardDrawerProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -18,20 +16,24 @@ export default function CardDrawer({ card, favourite, message, onDraw, onToggleF
   }, [])
 
   return (
-    <aside id="card-drawer" className="card-drawer" aria-labelledby="drawer-title">
+    <section id="pinned-cards" className="pinned-drawer" aria-labelledby="pinned-title">
       <div className="drawer-heading">
-        <h2 id="drawer-title" ref={heading} tabIndex={-1}>Classic card</h2>
-        <button type="button" className="quiet-button" onClick={onClose}>Close card</button>
+        <h2 id="pinned-title" ref={heading} tabIndex={-1}>Pinned cards</h2>
+        <button type="button" className="hardware-button" onClick={onClose}>Close pinned cards</button>
       </div>
-      <p className="constraint-card" data-testid="card-prompt" aria-live="polite" aria-atomic="true">{card.text}</p>
-      <div className="card-actions">
-        <button type="button" className="action-button" onClick={onDraw}>Draw another</button>
-        <button type="button" className="quiet-button" aria-pressed={favourite} onClick={onToggleFavourite}>
-          {favourite ? 'Unfavourite' : 'Favourite'}
-        </button>
-      </div>
-      <p className="card-hint">Take what is useful. Leave the rest.</p>
-      {message && <p className="storage-message" role="status">{message}</p>}
-    </aside>
+      {favourites.length === 0 ? <p className="drawer-empty">No pinned cards yet.</p> : (
+        <ul className="pinned-list">
+          {favourites.map((card) => (
+            <li key={card.id}>
+              <button type="button" className="pinned-prompt" onClick={() => onOpen(card)} aria-label={`Open card: ${card.text}`}>{card.text}</button>
+              <button type="button" className="hardware-button" onClick={() => {
+                onRemove(card.id)
+                heading.current?.focus()
+              }} aria-label={`Unpin card: ${card.text}`}>Unpin</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }
