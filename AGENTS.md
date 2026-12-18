@@ -2,7 +2,7 @@
 
 ## Read first
 
-At the start of each session, inspect Git status and read `SPEC.md`, `ROADMAP.md`, `IMPLEMENTATION.md`, `README.md` and the active `.notes/` workspace. Keep the notes sufficient for Codex or Claude Code to continue without conversation history. Do not treat `.notes/legacy/` as active instructions.
+At the start of each session, inspect Git status and read `SPEC.md`, `ROADMAP.md`, `IMPLEMENTATION.md`, `README.md`, the tracked task brief for the current branch in `tasks/`, and the active `.notes/` workspace. Keep the notes sufficient for Codex or Claude Code to continue without conversation history. Do not treat `.notes/legacy/` as active instructions.
 
 The user's current instructions take priority. Follow the approved `.notes/plan.md`; investigate and obtain approval before implementation if there is no approved plan. Update the working log as decisions, changes and checks happen. Archive notes only on explicit task closure.
 
@@ -52,6 +52,18 @@ Studio Companion is the primary product. Use a dark, understated studio workspac
 - No emojis, fake meters/waveforms, ornamental knobs or marketing copy. The physical references do not permit copying published Oblique Strategies cards.
 - Visual references to Studio Note or other controls do not authorise unimplemented features. Audio analysis and DAW control remain outside scope.
 
+## Task branches and pull requests
+
+Use this workflow for every new task, including documentation and maintenance:
+
+1. Create a tracked task brief at `tasks/<task-slug>.md` with the request, scope, acceptance criteria, plan and verification. Record its branch and keep the outcome current. Preserve task briefs as reviewable project records; `.notes/` remains the gitignored investigation, approved-plan and hand-off workspace, not a substitute for the tracked brief.
+2. Inspect the worktree and start a task branch from the latest `main`: `feat/<task-slug>` for features, `fix/<task-slug>` for fixes or `chore/<task-slug>` for documentation/tooling/maintenance. Keep one task per branch and preserve unrelated changes. Do not implement or commit directly on `main`.
+3. Follow the existing investigation/plan-approval workflow, implement the authorised scope and run proportionate checks. Existing approval counts; do not ask twice. Keep the task brief and private hand-off notes current.
+4. Commit related changes on the task branch, push that branch and open a PR targeting `main`. This is the default delivery workflow for authorised tasks. The PR links its tracked task file and explains the resulting behaviour, checks and remaining manual verification; use the repository PR template.
+5. Leave the PR for review. Do not merge without explicit user instruction. Task readiness, PR merge and explicit task closure/notes archival remain separate actions.
+
+`main` is the current PR target. A possible `develop` branch and a future production/release policy are undecided; do not create or assume them now. These are working conventions, not a claim that GitHub branch protection or CI is configured. Do not change remote repository settings without authorisation.
+
 ## Verification and checkpoint completion
 
 Run the relevant tests, lint, type checking and production build. Resolve failures before marking the checkpoint complete. Tests should verify behaviour and meaningful failure paths. Add card, storage and schema tests as those systems arrive.
@@ -60,6 +72,6 @@ Do not launch a dev server, browser automation or visual checks unless the user 
 
 Update `IMPLEMENTATION.md` with completed tasks, exact validation results, decisions, limitations and the next checkpoint. Update README when commands or usage change. Report functionality, checks, manual verification instructions and next checkpoint, then stop.
 
-For this build, the user authorises a descriptive local Git commit once each checkpoint passes and unrelated changes can be excluded. Do not push. Do not amend, reset or revert user changes. Include no AI attribution. Record any commit blocker and suggest the commit message if a commit cannot be created.
+Once a task/checkpoint passes and unrelated changes can be excluded, create descriptive commits on its task branch and deliver through a PR as above. Never push changes directly to `main`. Do not amend, reset or revert user changes or force-push. Include no AI attribution. Record any commit/publication blocker and provide the completed checks and suggested commit message when blocked.
 
 Before ending, update the active notes with state, one next step, blockers and uncommitted changes. Checkpoint completion does not authorise archiving the task.

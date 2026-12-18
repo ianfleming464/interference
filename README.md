@@ -64,9 +64,24 @@ After `npm run dev`:
 5. Review narrow/short windows, 200% zoom, long prompts and many pins. Text and controls must remain reachable by scrolling. Enable reduced motion and verify deal movement stops; assess fonts/texture/contrast in the real browser.
 6. Disconnect external network access while keeping the local server available. Draw, pin and revisit cards. This remains a manual offline check, not an automated result.
 
+## Development workflow
+
+Each new task starts with a tracked brief in `tasks/<task-slug>.md` and a branch from the latest `main`:
+
+- `feat/<task-slug>` — features.
+- `fix/<task-slug>` — fixes.
+- `chore/<task-slug>` — documentation, tooling and maintenance.
+
+Investigate and approve the plan before implementation, run relevant checks, then commit/push the task branch and open a PR into `main`. Link the task file and record checks/manual limitations in the PR. Review and explicit merge come afterwards; no direct commits or pushes to `main`.
+
+Tracked task briefs remain project records. Private investigation/plans/hand-offs stay in gitignored `.notes/`, with archival only on explicit closure. CLAUDE and Codex both follow the canonical workflow in AGENTS.
+
+A possible `develop` branch and a future production/release workflow are for later. No branch-protection, CI or deployment configuration is implied by these conventions.
+
 ## Project documents
 
 - `SPEC.md`: full MVP definition and non-goals.
 - `ROADMAP.md`: future phases, requiring separate authorisation.
 - `IMPLEMENTATION.md`: checkpoint tasks, acceptance criteria, decisions and results.
 - `AGENTS.md`: shared development instructions for Codex and Claude Code.
+- `tasks/`: tracked task briefs reviewed with their PRs.

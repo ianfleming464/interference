@@ -4,7 +4,7 @@
 
 Authorised maintenance: expanded Classic deck category compatibility for Decay and Distance. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
 
-Each checkpoint requires automated checks, updated documentation, a runnable app and a descriptive local commit. The user runs browser checks unless they delegate them. Never mark failed or incomplete work complete.
+Each checkpoint requires a tracked task brief, automated checks, updated documentation, a runnable app and descriptive commits on a feat/fix/chore task branch, delivered through a PR into main. Follow AGENTS for the current workflow; earlier direct-main publication entries below are historical. The user runs browser checks unless they delegate them. Never mark failed or incomplete work complete.
 
 ## Checkpoint 1: Foundation
 
