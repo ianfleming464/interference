@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #202523;
+  --color-surface: #2c332f;
+  --color-sage: #b6c7ab;
+  --color-cream: #eee8d8;
+  --color-muted: #b7bfb6;
+  --color-ink: #252a26;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-width: 280px;
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-underline-offset: 0.25em; }
+  :focus-visible { outline: 2px solid var(--color-sage); outline-offset: 5px; }
+  ::selection { background: var(--color-sage); color: var(--color-ink); }
+}
+
+@layer components {
+  .app-shell { padding-inline: clamp(1.25rem, 5vw, 4rem); }
+  .app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--color-surface);
+  }
+  .brand { font-size: 1.125rem; font-weight: 600; letter-spacing: 0.025em; }
+  .brand-caption {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .navigation a {
+    display: block;
+    min-height: 44px;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 2px solid transparent;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .navigation a:hover { background: var(--color-surface); color: var(--color-cream); }
+  .navigation a[aria-current="page"] { border-color: var(--color-sage); color: var(--color-sage); }
+  .workspace { padding-block: clamp(2.5rem, 7vw, 5rem); }
+  .workspace-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .workspace-label {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .workspace-purpose { color: var(--color-muted); font-size: 0.875rem; }
+  .empty-state { max-width: 40rem; padding-block: clamp(3.5rem, 9vw, 7rem) 2rem; }
+  .empty-state h2 {
+    max-width: 16ch;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .description { max-width: 49ch; color: var(--color-muted); font-size: 1rem; line-height: 1.8; }
+  .availability {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .app-footer {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    transform: translateY(-200%);
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  .skip-link:focus { transform: translateY(0); }
+}
