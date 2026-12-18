@@ -11,6 +11,11 @@ describe('favourites storage', () => {
     })
   })
 
+  it.each(['decay-01', 'distance-01'])('persists new-category card %s alongside existing pins', (id) => {
+    expect(saveFavourites(['perspective-01', id])).toBeNull()
+    expect(loadFavourites()).toEqual({ ids: ['perspective-01', id], message: null })
+  })
+
   it('ignores unknown, non-string and duplicate IDs while restoring available favourites', () => {
     window.localStorage.setItem(favouritesKey, JSON.stringify({
       version: 1, ids: ['perspective-01', null, 2, 'missing-card', 'perspective-01', 'limitation-02'],

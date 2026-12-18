@@ -85,7 +85,7 @@ Implement two modes:
 
 ### Classic
 
-Ship a local deck of at least 60 original creative prompts, internally categorised as Perspective, Limitation or Technique. Do not reproduce the published Oblique Strategies deck.
+Ship a local deck of at least 60 original creative prompts, internally categorised as Perspective, Limitation, Technique, Decay or Distance. Do not reproduce the published Oblique Strategies deck.
 
 Examples of the desired approach:
 

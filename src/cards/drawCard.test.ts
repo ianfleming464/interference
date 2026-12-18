@@ -10,9 +10,9 @@ describe('classic deck', () => {
     for (const card of classicDeck) {
       expect(card.id.trim()).not.toBe('')
       expect(card.text.trim()).not.toBe('')
-      expect(['Perspective', 'Limitation', 'Technique']).toContain(card.category)
+      expect(['Perspective', 'Limitation', 'Technique', 'Decay', 'Distance']).toContain(card.category)
     }
-    for (const category of ['Perspective', 'Limitation', 'Technique']) {
+    for (const category of ['Perspective', 'Limitation', 'Technique', 'Decay', 'Distance']) {
       expect(classicDeck.some((card) => card.category === category)).toBe(true)
     }
   })

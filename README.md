@@ -4,7 +4,7 @@ A personal creative companion for musicians working in Logic Pro.
 
 ## Current state
 
-Checkpoint 2 is implemented with the selected hybrid design: a primary dark Studio workspace and a separate tactile card experience, with 60 original prompts and persistent pins. Browser review is pending. Session configuration and AI experiments arrive in later checkpoints. See `SPEC.md` for the MVP and `IMPLEMENTATION.md` for progress.
+Checkpoint 2 is implemented with the selected hybrid design: a primary dark Studio workspace and a separate tactile card experience, with 160 prompts across Perspective, Limitation, Technique, Decay and Distance, plus persistent pins. Browser review is pending. Session configuration and AI experiments arrive in later checkpoints. See `SPEC.md` for the MVP and `IMPLEMENTATION.md` for progress.
 
 ## Local setup
 
@@ -53,7 +53,7 @@ Future AI credentials will belong to a Node backend. Do not put keys in `VITE_` 
 
 ## Manual review
 
-Automated checks pass: 61 tests across five files, lint, type checking and production build. These are command-line/DOM checks. The dialog test shim only exposes open/close state; it does not verify native focus containment, inertness or browser layout. Real-browser checks remain pending.
+Automated checks pass: 65 tests across five files, lint, type checking and production build. These are command-line/DOM checks. The dialog test shim only exposes open/close state; it does not verify native focus containment, inertness or browser layout. Real-browser checks remain pending.
 
 After `npm run dev`:
 

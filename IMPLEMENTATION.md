@@ -2,7 +2,7 @@
 
 ## Current state
 
-Authorised work: selected hybrid revision of the completed Checkpoint 2 experience. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
+Authorised maintenance: expanded Classic deck category compatibility for Decay and Distance. Status: implemented and automated checks passed; user browser review pending. Next checkpoint after review: Studio configuration; do not start automatically.
 
 Each checkpoint requires automated checks, updated documentation, a runnable app and a descriptive local commit. The user runs browser checks unless they delegate them. Never mark failed or incomplete work complete.
 
@@ -171,3 +171,21 @@ Agent-run checks (Node 26.15.1, npm 11.21.3):
 jsdom lacks showModal/close, so the test setup supplies an explicit open/close-only shim. No automated browser focus-trap/inertness/layout claim is made. Agent did not start a dev server or browser. Real modality, focus/scroll restoration, narrow windows/zoom, texture/motion, OS shortcuts and offline behaviour remain manual checks. User expressed positive design feedback without reporting a full manual checklist result.
 
 User subsequently authorised a summary, description, local commit and normal push after verification. The working notes record the resulting publication status. No amendment, force push or archival. Next checkpoint remains Studio configuration, requiring separate authorisation.
+
+
+## Expanded Classic deck — 2026-12-19
+
+User supplied 100 additional prompts: the deck now has 160 entries (Perspective 40, Limitation 40, Technique 40, Decay 20, Distance 20). Extended the existing category union and integrity assertions for Decay/Distance. All user prompts, IDs and order are preserved; the original 60 published entries are unchanged. Only inconsistent indentation on three appended boundary rows was tidied.
+
+Drawing, real-index display, pin validation and UI already consume the full deck without category branches. No UI, storage schema or dependency changes were needed. Added storage round-trip and saved-pin reopening regressions for IDs from both new categories; whole-deck selection coverage exercises all 160 cards and excludes immediate repeats.
+
+Agent-run checks:
+
+- Targeted card/selection/storage/UI tests — 34 tests passed in 3 files.
+- `npm test` — all 65 tests passed across 5 files.
+- `npm run lint` — passed with zero warnings.
+- `npm run typecheck` — passed separately and within build.
+- `npm run build` — passed, 25 modules transformed.
+- Compared original 60 deck entries with HEAD — contents/order unchanged.
+
+No browser/dev-server/visual/live-provider checks run for this metadata/data compatibility change. User authorised a descriptive commit and normal push. No new checkpoint or category filtering UI implemented.

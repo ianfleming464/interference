@@ -114,6 +114,19 @@ describe('hybrid card workflow', () => {
     expect(screen.getByRole('button', { name: 'Unpin card' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it.each(['decay-01', 'distance-01'])('reopens pinned card %s from a new category', async (id) => {
+    const user = userEvent.setup()
+    const card = classicDeck.find((item) => item.id === id)
+    if (!card) throw new Error(`Missing new-category fixture: ${id}`)
+    window.localStorage.setItem(favouritesKey, JSON.stringify({ version: 1, ids: [id] }))
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
+    await user.click(within(pins()).getByRole('button', { name: `Open card: ${card.text}` }))
+    expect(prompt()).toHaveTextContent(card.text)
+    expect(cardTool()).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Unpin card' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
   it('preserves existing favourites across mounts and persists removal', async () => {
     const user = userEvent.setup()
     const mounted = render(<App />)
