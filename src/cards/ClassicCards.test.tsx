@@ -1,8 +1,7 @@
-import { StrictMode } from 'react'
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import App from '../App'
+import { describe, expect, it, vi } from 'vitest'
+import { renderWorkspace } from '../test/workspace'
 import { classicDeck } from './deck'
 import { favouritesKey } from './favouritesStorage'
 
@@ -11,12 +10,10 @@ function prompt() { return screen.getByTestId('card-prompt') }
 function pins() { return screen.getByRole('region', { name: 'Pinned cards' }) }
 function dialog() { return screen.getByRole('dialog', { name: 'Creative constraint card' }) }
 
-beforeEach(() => { window.history.replaceState(null, '', '#cards') })
-
 describe('hybrid card workflow', () => {
   it('starts on a real indexed card in Cards without a random draw or automatic focus', () => {
     const random = vi.spyOn(Math, 'random')
-    render(<App />)
+    renderWorkspace('/cards')
     expect(prompt()).toHaveTextContent(classicDeck[0]?.text ?? '')
     expect(within(cardTool()).getByText('Card 001')).toBeInTheDocument()
     expect(cardTool()).not.toHaveFocus()
@@ -26,28 +23,29 @@ describe('hybrid card workflow', () => {
 
   it('draws without repeats and retains the card/pins when leaving and returning to Cards', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    const { navigateTo } = renderWorkspace('/cards')
     const workspace = screen.getByRole('main')
     const first = prompt().textContent
     await user.click(screen.getByRole('button', { name: 'Draw another card' }))
     expect(prompt().textContent).not.toBe(first)
     await user.click(screen.getByRole('button', { name: 'Pin card' }))
     const current = prompt().textContent
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), 'library')
-    await waitFor(() => expect(workspace).toHaveAccessibleName('Library'))
+    await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
+    navigateTo('/library')
+    expect(workspace).toHaveAccessibleName('Library')
     expect(screen.queryByRole('region', { name: 'Classic card' })).not.toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), 'cards')
-    await waitFor(() => expect(workspace).toHaveAccessibleName('Cards'))
+    navigateTo('/cards')
+    expect(workspace).toHaveAccessibleName('Cards')
+    expect(screen.queryByRole('region', { name: 'Pinned cards' })).not.toBeInTheDocument()
     expect(prompt().textContent).toBe(current)
     expect(screen.getByRole('button', { name: 'Unpin card' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('main')).toBe(workspace)
   })
 
-  it.each(['studio', 'library', 'studio-setup'])('opens a temporary card drawer from %s without replacing its workspace', async (id) => {
+  it.each(['/', '/library', '/studio-setup'] as const)('opens a temporary card drawer from %s without replacing its workspace', async (id) => {
     const user = userEvent.setup()
-    window.history.replaceState(null, '', `#${id}`)
-    render(<App />)
+    const { push } = renderWorkspace(id)
     const workspace = screen.getByRole('main')
     const content = within(workspace).getByRole('heading', { level: 2 })
     await user.click(screen.getByRole('button', { name: 'Draw a card' }))
@@ -55,18 +53,17 @@ describe('hybrid card workflow', () => {
     expect(cardTool()).toHaveFocus()
     expect(screen.getByRole('main')).toBe(workspace)
     expect(content).toBeInTheDocument()
-    expect(window.location.hash).toBe(`#${id}`)
+    expect(push).not.toHaveBeenCalled()
     await user.click(within(dialog()).getByRole('button', { name: 'Close card' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Draw a card' })).toHaveFocus()
     expect(content).toBeInTheDocument()
-    expect(window.location.hash).toBe(`#${id}`)
+    expect(push).not.toHaveBeenCalled()
   })
 
   it('closes the nested pin tray before the card drawer on Escape', async () => {
     const user = userEvent.setup()
-    window.history.replaceState(null, '', '#studio')
-    render(<App />)
+    renderWorkspace('/')
     await user.click(screen.getByRole('button', { name: 'Draw a card' }))
     await user.click(within(dialog()).getByRole('button', { name: 'Pinned cards' }))
     expect(screen.getByRole('heading', { name: 'Pinned cards' })).toHaveFocus()
@@ -79,10 +76,9 @@ describe('hybrid card workflow', () => {
     expect(screen.getByRole('button', { name: 'Draw a card' })).toHaveFocus()
   })
 
-  it('handles the native dialog cancel event and dismisses on history navigation', async () => {
+  it('handles native dialog cancellation and dismisses both overlays when the pathname changes', async () => {
     const user = userEvent.setup()
-    window.history.replaceState(null, '', '#studio')
-    render(<App />)
+    const { navigateTo } = renderWorkspace('/')
     await user.click(screen.getByRole('button', { name: 'Draw a card' }))
     await user.click(within(dialog()).getByRole('button', { name: 'Pinned cards' }))
     fireEvent(dialog(), new Event('cancel', { bubbles: false, cancelable: true }))
@@ -92,20 +88,22 @@ describe('hybrid card workflow', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Draw a card' }))
     const current = prompt().textContent
-    act(() => { window.location.hash = '#cards' })
-    await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Cards'))
+    await user.click(within(dialog()).getByRole('button', { name: 'Pinned cards' }))
+    navigateTo('/cards')
+    expect(screen.getByRole('main')).toHaveAccessibleName('Cards')
+    expect(screen.queryByRole('region', { name: 'Pinned cards' })).not.toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getAllByRole('region', { name: 'Classic card' })).toHaveLength(1)
     expect(prompt().textContent).toBe(current)
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), 'studio')
-    await waitFor(() => expect(screen.getByRole('main')).toHaveAccessibleName('Studio'))
+    navigateTo('/')
+    expect(screen.getByRole('main')).toHaveAccessibleName('Studio')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('reopens a pinned card with its original index and focuses the card', async () => {
     const user = userEvent.setup()
     window.localStorage.setItem(favouritesKey, JSON.stringify({ version: 1, ids: ['perspective-02'] }))
-    render(<App />)
+    renderWorkspace('/cards')
     await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
     await user.click(within(pins()).getByRole('button', { name: /^Open card:/ }))
     expect(within(cardTool()).getByText('Card 002')).toBeInTheDocument()
@@ -119,7 +117,7 @@ describe('hybrid card workflow', () => {
     const card = classicDeck.find((item) => item.id === id)
     if (!card) throw new Error(`Missing new-category fixture: ${id}`)
     window.localStorage.setItem(favouritesKey, JSON.stringify({ version: 1, ids: [id] }))
-    render(<App />)
+    renderWorkspace('/cards')
     await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
     await user.click(within(pins()).getByRole('button', { name: `Open card: ${card.text}` }))
     expect(prompt()).toHaveTextContent(card.text)
@@ -129,11 +127,11 @@ describe('hybrid card workflow', () => {
 
   it('preserves existing favourites across mounts and persists removal', async () => {
     const user = userEvent.setup()
-    const mounted = render(<App />)
+    const mounted = renderWorkspace('/cards')
     await user.click(screen.getByRole('button', { name: 'Pin card' }))
     const text = prompt().textContent
     mounted.unmount()
-    render(<App />)
+    renderWorkspace('/cards')
     await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
     expect(within(pins()).getByText(text ?? '')).toBeInTheDocument()
     await user.click(within(pins()).getByRole('button', { name: /^Unpin card:/ }))
@@ -145,7 +143,7 @@ describe('hybrid card workflow', () => {
   it('keeps pins usable in memory if storage is full and keeps drawing available', async () => {
     const user = userEvent.setup()
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new DOMException('Full', 'QuotaExceededError') })
-    render(<App />)
+    renderWorkspace('/cards')
     await user.click(screen.getByRole('button', { name: 'Pin card' }))
     expect(screen.getByRole('status')).toHaveTextContent('only until you reload')
     await user.click(screen.getByRole('button', { name: 'Draw another card' }))
@@ -156,7 +154,7 @@ describe('hybrid card workflow', () => {
   it('recovers from malformed saved data without blocking drawing', async () => {
     const user = userEvent.setup()
     window.localStorage.setItem(favouritesKey, '{broken')
-    render(<App />)
+    renderWorkspace('/cards')
     expect(screen.getByRole('status')).toHaveTextContent('could not be read')
     const first = prompt().textContent
     await user.click(screen.getByRole('button', { name: 'Draw another card' }))
@@ -168,7 +166,7 @@ describe('hybrid card workflow', () => {
   it('scopes Space/P to the focused card and keeps native button/select behaviour', async () => {
     const user = userEvent.setup()
     const random = vi.spyOn(Math, 'random').mockReturnValue(0)
-    render(<App />)
+    renderWorkspace('/cards')
     cardTool().focus()
     await user.keyboard(' ')
     expect(random).toHaveBeenCalledTimes(1)
@@ -185,9 +183,8 @@ describe('hybrid card workflow', () => {
   })
 
   it('opens the global drawer once in StrictMode and ignores editable targets', () => {
-    window.history.replaceState(null, '', '#studio')
     const random = vi.spyOn(Math, 'random').mockReturnValue(0)
-    const mounted = render(<StrictMode><App /></StrictMode>)
+    const mounted = renderWorkspace('/', true)
     const key = { code: 'KeyC', key: 'C', altKey: true, shiftKey: true }
     fireEvent.keyDown(window, key)
     expect(dialog()).toBeInTheDocument()

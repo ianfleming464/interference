@@ -4,6 +4,7 @@ import { classicDeck } from './deck'
 import type { ClassicCard } from './deck'
 import { drawCard } from './drawCard'
 import { loadFavourites, saveFavourites } from './favouritesStorage'
+import type { FavouriteState } from './favouritesStorage'
 import { getCardToolShortcut, isDrawShortcut } from './shortcut'
 
 function initialCard(): ClassicCard {
@@ -12,17 +13,35 @@ function initialCard(): ClassicCard {
   return card
 }
 
+const emptyFavourites: FavouriteState = { ids: [], message: null }
+
 export function useClassicCards(
+  pathname: string,
   cardTool: RefObject<HTMLElement | null>,
   pinnedButton: RefObject<HTMLButtonElement | null>,
   drawerTrigger: RefObject<HTMLButtonElement | null>,
-  inCards: boolean,
 ) {
   const [currentCard, setCurrentCard] = useState(initialCard)
   const [deal, setDeal] = useState(0)
   const [cardDrawerOpen, setCardDrawerOpen] = useState(false)
   const [pinsOpen, setPinsOpen] = useState(false)
-  const [favourites, setFavourites] = useState(loadFavourites)
+  const [previousPathname, setPreviousPathname] = useState(pathname)
+  const [savedFavourites, setFavourites] = useState<FavouriteState | null>(null)
+  const favourites = savedFavourites ?? emptyFavourites
+
+  // Reset overlays before rendering the new route, including Back and Forward.
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname)
+    setCardDrawerOpen(false)
+    setPinsOpen(false)
+  }
+
+  useEffect(() => {
+    const stored = loadFavourites()
+    // Server rendering and hydration start with the same empty state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFavourites((current) => current ?? stored)
+  }, [])
 
   function showCard(card: ClassicCard) {
     setCurrentCard(card)
@@ -34,7 +53,7 @@ export function useClassicCards(
     if (nextCard) {
       setCurrentCard(nextCard)
       setDeal((previous) => previous + 1)
-      if (!inCards) setCardDrawerOpen(true)
+      if (pathname !== '/cards') setCardDrawerOpen(true)
     }
   }
 
@@ -55,9 +74,10 @@ export function useClassicCards(
   }
 
   function toggleFavourite(id: string) {
-    const ids = favourites.ids.includes(id)
-      ? favourites.ids.filter((savedId) => savedId !== id)
-      : [...favourites.ids, id]
+    const currentIds = (savedFavourites ?? loadFavourites()).ids
+    const ids = currentIds.includes(id)
+      ? currentIds.filter((savedId) => savedId !== id)
+      : [...currentIds, id]
     const message = saveFavourites(ids)
     setFavourites({ ids, message })
   }
@@ -82,15 +102,9 @@ export function useClassicCards(
         }
       }
     }
-    function onNavigate() {
-      setCardDrawerOpen(false)
-      setPinsOpen(false)
-    }
     window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('hashchange', onNavigate)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('hashchange', onNavigate)
     }
   })
 
