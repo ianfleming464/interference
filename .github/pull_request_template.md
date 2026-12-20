@@ -1,6 +1,6 @@
-## Task
+## Scope
 
-Link to `tasks/<task-slug>.md` on this PR's branch.
+Summarise the purpose and scope of this PR.
 
 ## Changes
 
