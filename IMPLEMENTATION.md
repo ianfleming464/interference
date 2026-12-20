@@ -189,3 +189,8 @@ Agent-run checks:
 - Compared original 60 deck entries with HEAD — contents/order unchanged.
 
 No browser/dev-server/visual/live-provider checks run for this metadata/data compatibility change. User authorised a descriptive commit and normal push. No new checkpoint or category filtering UI implemented.
+
+
+## PR workflow documentation closure — 2026-12-20
+
+The task/branch/PR workflow documentation is complete and the task is explicitly closed. See `tasks/pr-development-workflow.md`. PR #1 remains open for review; closure does not authorise merge. Task-specific private notes are archived while mixed build history and shared context stay in place. Documentation consistency/path/whitespace review passed; no app tests/build/browser checks were run for this documentation-only task. No product checkpoint or remote settings changed.

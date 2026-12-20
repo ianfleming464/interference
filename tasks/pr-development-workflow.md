@@ -1,6 +1,6 @@
 # PR-based development workflow
 
-Status: Ready for review.
+Status: Closed on 2026-12-20 by explicit user instruction; PR review/merge remains separate.
 Branch: `chore/pr-development-workflow`
 Target: `main`
 
@@ -30,3 +30,12 @@ Use a task file and a `feat/`, `fix/` or `chore/` branch for each task, then a p
 ## Outcome
 
 Workflow documented; review and merge take place through this task's PR into `main`. This does not close or archive the ongoing Interference build task.
+
+
+## Closure — 2026-12-20
+
+All planned work and acceptance criteria are Done. Delivered in commit `1a692bd` and [PR #1](https://github.com/ianfleming464/interference/pull/1), which remains open and unmerged at closure. The user explicitly requested task closure and notes archival; this does not authorise merging the PR or closing the ongoing product build.
+
+Task-specific notes are archived at `.notes/legacy/2026-12-20-pr-development-workflow/`. Earlier mixed build notes and shared context remain in place. Documentation consistency/path/whitespace checks passed for the implementation; closure updates receive whitespace and archive-content verification. No application tests, build or browser checks were run for these Markdown-only changes, and no new user manual results were supplied.
+
+Follow-up: review PR #1. The possible develop/release policy remains deferred; no remote settings were changed.
