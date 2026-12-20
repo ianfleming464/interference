@@ -10,12 +10,11 @@ describe('workspace selection', () => {
   it('opens Studio by default and offers only Studio and Cards', () => {
     renderWorkspace('/')
     expect(screen.getByRole('main')).toHaveAccessibleName('Studio')
-    expect(screen.getByRole('heading', { name: 'Studio Companion is in development' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Message' })).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Classic card' })).not.toBeInTheDocument()
     const selector = screen.getByRole('combobox', { name: 'Workspace' })
     expect(selector).toHaveValue('/')
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Studio', 'Cards'])
-    expect(screen.getByRole('link', { name: 'Open creative constraint cards' })).toHaveAttribute('href', '/cards')
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
     expect(screen.queryByRole('banner')).not.toBeInTheDocument()
     expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()

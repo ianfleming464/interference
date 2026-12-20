@@ -7,6 +7,8 @@ import { workspaces } from './app/workspaces'
 import CardDialog from './cards/CardDialog'
 import CardExperience, { ClassicCardsContext } from './cards/CardExperience'
 import { useClassicCards } from './cards/useClassicCards'
+import StudioConversation from './studio/StudioConversation'
+import { useStudioChat } from './studio/useStudioChat'
 
 const workspaceOptions = Object.entries(workspaces)
 
@@ -25,6 +27,7 @@ function Workspace({ pathname, children }: { pathname: string; children: ReactNo
   const drawerTrigger = useRef<HTMLButtonElement>(null)
   const inCards = pathname === '/cards'
   const cards = useClassicCards(pathname, cardTool, pinnedButton, drawerTrigger)
+  const chat = useStudioChat()
 
   return (
     <ClassicCardsContext.Provider value={{ cards, cardTool, pinnedButton }}>
@@ -45,6 +48,7 @@ function Workspace({ pathname, children }: { pathname: string; children: ReactNo
 
         <main id="workspace" ref={workspace} tabIndex={-1} aria-labelledby="view-title" className="workspace">
           {children}
+          {!inCards && <StudioConversation chat={chat} />}
         </main>
         {cards.cardDrawerOpen && !inCards && (
           <CardDialog cardTool={cardTool} fallbackFocus={workspace} onClose={cards.closeCardDrawer} onCancel={cards.pinsOpen ? cards.closePins : cards.closeCardDrawer}>
