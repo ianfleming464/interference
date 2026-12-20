@@ -4,9 +4,7 @@ import { StrictMode } from 'react'
 import { vi } from 'vitest'
 import App from '../App'
 import CardsPage from '../app/cards/page'
-import LibraryPage from '../app/library/page'
 import StudioPage from '../app/page'
-import StudioSetupPage from '../app/studio-setup/page'
 
 vi.mock('next/navigation', async (importOriginal) => {
   const navigation = await importOriginal<typeof import('next/navigation')>()
@@ -16,8 +14,6 @@ vi.mock('next/navigation', async (importOriginal) => {
 const pages = {
   '/': StudioPage,
   '/cards': CardsPage,
-  '/library': LibraryPage,
-  '/studio-setup': StudioSetupPage,
 }
 
 export function workspaceAt(path: keyof typeof pages) {

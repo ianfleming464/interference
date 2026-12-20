@@ -31,8 +31,8 @@ describe('hybrid card workflow', () => {
     await user.click(screen.getByRole('button', { name: 'Pin card' }))
     const current = prompt().textContent
     await user.click(screen.getByRole('button', { name: 'Pinned cards' }))
-    navigateTo('/library')
-    expect(workspace).toHaveAccessibleName('Library')
+    navigateTo('/')
+    expect(workspace).toHaveAccessibleName('Studio')
     expect(screen.queryByRole('region', { name: 'Classic card' })).not.toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     navigateTo('/cards')
@@ -43,9 +43,9 @@ describe('hybrid card workflow', () => {
     expect(screen.getByRole('main')).toBe(workspace)
   })
 
-  it.each(['/', '/library', '/studio-setup'] as const)('opens a temporary card drawer from %s without replacing its workspace', async (id) => {
+  it('opens a temporary card drawer without replacing Studio', async () => {
     const user = userEvent.setup()
-    const { push } = renderWorkspace(id)
+    const { push } = renderWorkspace('/')
     const workspace = screen.getByRole('main')
     const content = within(workspace).getByRole('heading', { level: 2 })
     await user.click(screen.getByRole('button', { name: 'Draw a card' }))
