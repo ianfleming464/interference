@@ -1,6 +1,6 @@
 # Interference
 
-A personal creative companion for musicians working alongside Logic Pro. The current app includes a deck of 160 original creative constraints with persistent pins. Studio Companion conversation is part of the planned MVP.
+A personal creative companion for musicians working alongside Logic Pro. The app opens in Studio, and Cards contains a deck of 160 original creative constraints with persistent pins. Studio Companion conversation is part of the planned MVP.
 
 ## Local setup
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Choose **Cards** for the deck or use **Draw a card** from any other workspace. Use **Pin** to save a card and **Pinned cards** to revisit it. The local app needs no API keys or environment variables.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Choose **Cards** for the deck or use **Draw a card** from Studio. Use **Pin** to save a card and **Pinned cards** to revisit it. The local app needs no API keys or environment variables.
 
 Use the same address and browser profile you used with Vite to access existing pins. Browsers keep separate storage for `localhost` and `127.0.0.1`, and for each port.
 

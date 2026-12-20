@@ -7,14 +7,14 @@ import { favouritesKey } from './cards/favouritesStorage'
 import { mockWorkspaceRouter, renderWorkspace, workspaceAt } from './test/workspace'
 
 describe('workspace selection', () => {
-  it('opens Studio by default and offers four workspaces without navigation chrome', () => {
+  it('opens Studio by default and offers only Studio and Cards', () => {
     renderWorkspace('/')
     expect(screen.getByRole('main')).toHaveAccessibleName('Studio')
-    expect(screen.getByRole('heading', { name: 'No active experiment' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Studio Companion is in development' })).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Classic card' })).not.toBeInTheDocument()
     const selector = screen.getByRole('combobox', { name: 'Workspace' })
     expect(selector).toHaveValue('/')
-    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Studio', 'Cards', 'Library', 'Studio Setup'])
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Studio', 'Cards'])
     expect(screen.getByRole('link', { name: 'Open creative constraint cards' })).toHaveAttribute('href', '/cards')
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
     expect(screen.queryByRole('banner')).not.toBeInTheDocument()
@@ -24,8 +24,6 @@ describe('workspace selection', () => {
   it.each([
     ['/', 'Studio'],
     ['/cards', 'Cards'],
-    ['/library', 'Library'],
-    ['/studio-setup', 'Studio Setup'],
   ] as const)('shows the correct workspace at %s', (path, label) => {
     renderWorkspace(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(label)
@@ -36,7 +34,7 @@ describe('workspace selection', () => {
     const user = userEvent.setup()
     const { push, navigateTo } = renderWorkspace('/')
     const workspace = screen.getByRole('main')
-    for (const [path, label] of [['/cards', 'Cards'], ['/library', 'Library'], ['/studio-setup', 'Studio Setup'], ['/', 'Studio']] as const) {
+    for (const [path, label] of [['/cards', 'Cards'], ['/', 'Studio']] as const) {
       await user.selectOptions(screen.getByRole('combobox', { name: 'Workspace' }), path)
       expect(push).toHaveBeenLastCalledWith(path)
       navigateTo(path)
@@ -44,16 +42,16 @@ describe('workspace selection', () => {
       expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue(path)
     }
 
-    navigateTo('/studio-setup')
-    expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('/studio-setup')
+    navigateTo('/cards')
+    expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('/cards')
     navigateTo('/')
     expect(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('/')
-    expect(push).toHaveBeenCalledTimes(4)
+    expect(push).toHaveBeenCalledTimes(2)
   })
 
   it('lets the keyboard skip to the workspace without requesting navigation', async () => {
     const user = userEvent.setup()
-    const { push } = renderWorkspace('/library')
+    const { push } = renderWorkspace('/cards')
     await user.tab()
     expect(screen.getByRole('link', { name: 'Skip to workspace' })).toHaveFocus()
     await user.keyboard('{Enter}')
